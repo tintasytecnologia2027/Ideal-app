@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pideme + Víveres Ideal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0D1B4B;--navy2:#132266;--gold:#E8B84B;--green:#27AE60;--light:#F4F6FB;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#1a1a2e;}
+
+/* ── NAV ── */
+nav{
+  background:var(--navy);
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:68px;
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid rgba(232,184,75,0.2);
+}
+.logo-wrap{
+  display:block;
+  width:52px;
+  height:52px;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.logo-wrap img{
+  width:52px;
+  height:52px;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-weight:500;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:var(--gold);color:var(--navy);padding:10px 22px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;}
+
+/* ── HERO — solo texto, fondo navy ── */
+.hero{
+  background:var(--navy);
+  padding:90px 6% 80px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  right:-120px;top:-120px;
+  width:500px;height:500px;
+  border-radius:50%;
+  background:rgba(232,184,75,0.05);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;
+  background:rgba(232,184,75,0.15);
+  border:1px solid rgba(232,184,75,0.4);
+  border-radius:20px;padding:6px 18px;margin-bottom:24px;
+}
+.hero-badge span{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:60px;font-weight:900;color:#fff;
+  line-height:1.1;margin-bottom:20px;
+}
+.hero h1 em{color:var(--gold);font-style:normal;}
+.hero p{
+  color:rgba(255,255,255,0.65);font-size:17px;
+  line-height:1.7;margin-bottom:36px;
+  max-width:560px;margin-left:auto;margin-right:auto;
+}
+.hero-btns{display:flex;gap:14px;justify-content:center;}
+.btn-gold{background:var(--gold);color:var(--navy);padding:14px 30px;border-radius:9px;font-weight:700;font-size:15px;text-decoration:none;}
+.btn-outline{background:transparent;color:#fff;padding:14px 30px;border-radius:9px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid rgba(255,255,255,0.3);}
+
+/* ── STATS ── */
+.stats-bar{
+  background:var(--navy2);
+  border-top:1px solid rgba(232,184,75,0.2);
+  border-bottom:1px solid rgba(232,184,75,0.2);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat-item{padding:22px;text-align:center;border-right:1px solid rgba(255,255,255,0.07);}
+.stat-item:last-child{border-right:none;}
+.stat-item .n{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold);}
+.stat-item .l{font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;letter-spacing:.3px;}
+
+/* ── OFERTA ── */
+.oferta{
+  background:var(--gold);padding:14px 6%;
+  display:flex;align-items:center;justify-content:center;
+  gap:20px;flex-wrap:wrap;
+}
+.oferta-tag{background:var(--navy);color:var(--gold);font-size:10px;font-weight:800;padding:5px 12px;border-radius:4px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.oferta p{color:var(--navy);font-size:14px;font-weight:600;}
+.oferta a{background:var(--navy);color:var(--gold);padding:8px 18px;border-radius:6px;font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap;}
+
+/* ── BANNER SALSAS — full width ── */
+.banner-salsas{
+  width:100%;display:block;
+  height:auto;
+  object-fit:unset;
+}
+
+/* ── FEATURES ── */
+.sec{padding:72px 6%;}
+.sec-tag{font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:14px;}
+.sec-sub{font-size:15px;color:#666;line-height:1.65;max-width:520px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px;}
+.fc{background:var(--light);border-radius:14px;padding:24px 20px;border:1px solid rgba(13,27,75,0.07);}
+.fc-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:20px;}
+.fc h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:7px;}
+.fc p{font-size:12px;color:#666;line-height:1.6;}
+
+/* ── PRODUCTO ── */
+.producto{background:var(--navy);padding:72px 6%;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+.prod-img-wrap{position:relative;border-radius:18px;overflow:hidden;background:#0a1540;}
+.prod-img-wrap img{width:100%;height:400px;object-fit:contain;display:block;padding:24px;}
+.prod-badge{position:absolute;top:18px;left:18px;background:var(--gold);color:var(--navy);font-size:10px;font-weight:800;padding:5px 13px;border-radius:5px;letter-spacing:.8px;text-transform:uppercase;}
+.prod-body .sec-title{color:#fff;}
+.prod-body .sec-sub{color:rgba(255,255,255,0.6);}
+.prod-list{margin-top:24px;display:flex;flex-direction:column;gap:14px;}
+.prod-item{display:flex;align-items:flex-start;gap:12px;}
+.prod-dot{width:20px;height:20px;min-width:20px;border-radius:50%;background:rgba(232,184,75,0.15);border:1.5px solid var(--gold);margin-top:2px;}
+.prod-item p{font-size:13px;color:rgba(255,255,255,0.78);line-height:1.55;}
+.prod-item strong{color:#fff;}
+
+/* ── PASOS ── */
+.como{background:var(--light);padding:72px 6%;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative;}
+.steps::before{content:'';position:absolute;top:31px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 8px,transparent 8px,transparent 16px);}
+.step{text-align:center;padding:0 12px;}
+.step-n{width:62px;height:62px;border-radius:50%;background:var(--navy);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--gold);position:relative;z-index:1;}
+.step h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.step p{font-size:11px;color:#777;line-height:1.55;}
+
+/* ── CTA ── */
+.cta-sec{background:var(--navy);padding:72px 6%;text-align:center;}
+.cta-sec h2{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:#fff;line-height:1.15;margin-bottom:14px;}
+.cta-sec h2 em{color:var(--gold);font-style:normal;}
+.cta-sec p{color:rgba(255,255,255,0.55);font-size:15px;margin-bottom:32px;}
+.store-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.store-btn{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.18);border-radius:12px;padding:12px 24px;display:flex;align-items:center;gap:12px;cursor:pointer;}
+.sb-small{font-size:9px;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:.6px;display:block;}
+.sb-big{font-size:14px;font-weight:700;color:#fff;display:block;}
+
+/* ── FOOTER ── */
+footer{background:#060e26;padding:24px 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.footer-logo{width:48px;height:48px;overflow:hidden;flex-shrink:0;}
+.footer-logo img{width:48px;height:48px;object-fit:contain;object-position:center;opacity:.75;}
+footer p{font-size:11px;color:rgba(255,255,255,0.3);}
+.fl a{font-size:11px;color:rgba(255,255,255,0.35);text-decoration:none;margin-left:18px;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-wrap">
+    <img src="https://ndllojjzadygxzkudzol.supabase.co/storage/v1/object/sign/Logo/logo%20ideal%20(2).png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85MjRkYWUzOC0zM2U2LTRiMGUtODBiNS1kN2M1ZTdkMzQwNzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJMb2dvL2xvZ28gaWRlYWwgKDIpLnBuZyIsImlhdCI6MTc3Mzc2MjA2OCwiZXhwIjoxODA1Mjk4MDY4fQ.PDzeaykAq5Bx0JS03eS23Dox_djqz0He_3e3GPPGbdg" alt="Ideal">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Productos</a></li>
+    <li><a href="#">Ofertas</a></li>
+    <li><a href="#">Ciudades</a></li>
+    <li><a href="#">Nosotros</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Pide ahora</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span>⚡ Solo hoy — Cartón de huevos Pao Pao $8.000</span></div>
+  <h1>Tu canasta básica<br><em>hasta tu puerta</em></h1>
+  <p>Aceites, arroz, huevos, salsas y productos de aseo.<br>Directamente desde las fábricas Ideal, sin intermediarios.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-gold">Descargar Pideme</a>
+    <a href="#" class="btn-outline">Ver productos</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="n">16+</div><div class="l">Ciudades activas</div></div>
+  <div class="stat-item"><div class="n">4</div><div class="l">Apps móviles</div></div>
+  <div class="stat-item"><div class="n">24/7</div><div class="l">Entregas</div></div>
+  <div class="stat-item"><div class="n">$0</div><div class="l">Domicilio hoy</div></div>
+</div>
+
+<!-- OFERTA -->
+<div class="oferta">
+  <span class="oferta-tag">⚡ Oferta del día</span>
+  <p>Cartón de huevos Pao Pao — $8.000 · Frescos. Baratos. En tu puerta en minutos.</p>
+  <a href="#">Pide antes de que se agoten</a>
+</div>
+
+<!-- BANNER SALSAS FULL WIDTH -->
+<img class="banner-salsas"
+  src="https://ndllojjzadygxzkudzol.supabase.co/storage/v1/object/sign/Logo/Banner-1-pagina-web-1-scaled.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85MjRkYWUzOC0zM2U2LTRiMGUtODBiNS1kN2M1ZTdkMzQwNzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJMb2dvL0Jhbm5lci0xLXBhZ2luYS13ZWItMS1zY2FsZWQuanBnIiwiaWF0IjoxNzczNzYwNjMzLCJleHAiOjE4MDUyOTY2MzN9.NB27J8xxqcrz9iYkVKe0S2Fri6iQtDvHrrB06ypvsT4"
+  alt="Salsas Ideal">
+
+<!-- FEATURES -->
+<div class="sec">
+  <div class="sec-tag">Por qué Pideme</div>
+  <div class="sec-title">Todo lo que necesitas,<br>sin salir de casa</div>
+  <div class="sec-sub">Pideme conecta la producción propia de Víveres Ideal directamente con tu hogar. Sin intermediarios, sin sobrecostos.</div>
+  <div class="grid4">
+    <div class="fc"><div class="fc-icon" style="background:#EEF4FF;">🛵</div><h3>Entrega exprés</h3><p>Domiciliario con GPS en tiempo real. Tu pedido llega en minutos desde el punto más cercano.</p></div>
+    <div class="fc"><div class="fc-icon" style="background:#FFF8E7;">💳</div><h3>Pideme Pay</h3><p>Paga con tu billetera digital y acumula cashback en cada compra para tu próximo pedido.</p></div>
+    <div class="fc"><div class="fc-icon" style="background:#EDFBF3;">🤖</div><h3>IdealIA 24/7</h3><p>La IA te recuerda cuando se acaban tus productos y te arma la canasta automáticamente.</p></div>
+    <div class="fc"><div class="fc-icon" style="background:#FFF0F0;">🏭</div><h3>Producción propia</h3><p>Directamente de las fábricas Ideal. Calidad garantizada sin pasar por intermediarios.</p></div>
+  </div>
+</div>
+
+<!-- PRODUCTO -->
+<div class="producto">
+  <div class="prod-img-wrap">
+    <img src="https://ndllojjzadygxzkudzol.supabase.co/storage/v1/object/sign/Logo/Aceite-Ideal-scaled%20(2).jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85MjRkYWUzOC0zM2U2LTRiMGUtODBiNS1kN2M1ZTdkMzQwNzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJMb2dvL0FjZWl0ZS1JZGVhbC1zY2FsZWQgKDIpLmpwZyIsImlhdCI6MTc3Mzc2MDY0NywiZXhwIjoxODA1Mjk2NjQ3fQ.IwTiNxom2e_7EW5ZLRsW4Fc6Qzx820tYxfgYZ4rK7-Q" alt="Aceite Ideal">
+    <div class="prod-badge">Producción propia</div>
+  </div>
+  <div class="prod-body">
+    <div class="sec-tag">Estrella de la canasta</div>
+    <div class="sec-title">Aceite Ideal —<br>Calidad y tradición</div>
+    <div class="sec-sub">El aceite vegetal más vendido de Colombia, directo de nuestra fábrica a tu mesa.</div>
+    <div class="prod-list">
+      <div class="prod-item"><div class="prod-dot"></div><p><strong>Sin intermediarios</strong> — precio de fábrica directo al consumidor</p></div>
+      <div class="prod-item"><div class="prod-dot"></div><p><strong>Entrega en el día</strong> — pedido antes del mediodía, llega hoy</p></div>
+      <div class="prod-item"><div class="prod-dot"></div><p><strong>Cashback con Pideme Pay</strong> — cada compra suma saldo para la próxima</p></div>
+      <div class="prod-item"><div class="prod-dot"></div><p><strong>Disponible en 16+ ciudades</strong> — cobertura nacional en expansión</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PASOS -->
+<div class="como">
+  <div style="text-align:center;">
+    <div class="sec-tag" style="text-align:center;">Así de fácil</div>
+    <div class="sec-title" style="text-align:center;margin:0 auto;">¿Cómo funciona Pideme?</div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-n">01</div><h4>Descarga la app</h4><p>iOS y Android. Registro en menos de 2 minutos.</p></div>
+    <div class="step"><div class="step-n">02</div><h4>Elige productos</h4><p>Catálogo completo con precios directos de fábrica.</p></div>
+    <div class="step"><div class="step-n">03</div><h4>Paga con Pideme Pay</h4><p>PSE, tarjeta, Nequi o billetera con cashback.</p></div>
+    <div class="step"><div class="step-n">04</div><h4>Recibe en casa</h4><p>Domiciliario GPS desde el local más cercano.</p></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <h2>Pide hoy.<br><em>Recibe hoy.</em></h2>
+  <p>Descarga Pideme y recibe tu primera entrega gratis.</p>
+  <div class="store-btns">
+    <div class="store-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.33.07 2.26.84 3.04.84.79 0 2.26-1.04 3.8-.88 1.64.2 2.87 1.07 3.65 2.7-3.4 2.04-2.83 6.62.51 7.94zM13 3.5c.07-2.35 2-4.3 4.5-3.5.28 2.33-2.13 4.5-4.5 3.5z"/></svg>
+      <div><span class="sb-small">Descargar en</span><span class="sb-big">App Store</span></div>
+    </div>
+    <div class="store-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M3.18 23.76c.3.18.67.19.99.04l13.02-7.52-2.87-2.87L3.18 23.76zM.5 1.4C.19 1.73 0 2.24 0 2.91v18.18c0 .67.19 1.18.5 1.51l.08.08 10.18-10.18v-.24L.58 1.32.5 1.4zM20.46 9.87l-2.64-1.52-3.18 3.18 3.18 3.18 2.67-1.54c.76-.44.76-1.15-.03-1.3zM4.17.24L17.19 7.76 14.32 10.63 3.18.28c.32-.15.69-.13.99-.04z"/></svg>
+      <div><span class="sb-small">Disponible en</span><span class="sb-big">Google Play</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">
+    <img src="https://ndllojjzadygxzkudzol.supabase.co/storage/v1/object/sign/Logo/logo%20ideal%20(2).png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV85MjRkYWUzOC0zM2U2LTRiMGUtODBiNS1kN2M1ZTdkMzQwNzkiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJMb2dvL2xvZ28gaWRlYWwgKDIpLnBuZyIsImlhdCI6MTc3Mzc2MjA2OCwiZXhwIjoxODA1Mjk4MDY4fQ.PDzeaykAq5Bx0JS03eS23Dox_djqz0He_3e3GPPGbdg" alt="Ideal">
+  </a>
+  <p>© 2026 Víveres Ideal · Pideme · Todos los derechos reservados</p>
+  <div class="fl">
+    <a href="#">Términos</a>
+    <a href="#">Privacidad</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+</body>
+</html>
